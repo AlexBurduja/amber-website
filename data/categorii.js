@@ -34,8 +34,10 @@ export const continutCategorii = {
       "Bucătării la comandă în L, în U, liniare sau cu insulă, făcute după dimensiunile camerei. Vezi proiectele realizate și cere ofertă. Showroom în București.",
     intro:
       "O bucătărie la comandă pornește de la pereții tăi: de unde vin apa și curentul, unde e fereastra, cât spațiu rămâne între corpuri și masă. Pe aceste date se așază corpurile, electrocasnicele și blatul.",
-    imagine: ["bucatarie-verde-inchis-riflaj-insula", 1],
     filtru3d: true,
+    titluSecundare: "Bucătării din case și apartamente",
+    textSecundare:
+      "Bucătării din proiecte mai mari, în care am făcut mobilă și pentru alte camere.",
     cumLucram: {
       titlu: "Cum se gândește o bucătărie",
       paragrafe: [
@@ -92,7 +94,6 @@ export const continutCategorii = {
       "Dressinguri și dulapuri la comandă, făcute pe toată înălțimea camerei, inclusiv la mansardă. Vezi proiectele realizate și cere ofertă.",
     intro:
       "Un dressing bun se face după ce ai de pus în el: haine lungi, haine scurte, încălțăminte, genți, lenjerie. Pe asta se calculează câte bare, rafturi și sertare îți trebuie și la ce înălțime.",
-    imagine: ["dressing-birou-masa-machiaj", 2],
     titluSecundare: "Dulapuri pe toată înălțimea",
     textSecundare:
       "Dulapuri din proiectele de dormitor și de living: pe toată lungimea peretelui, adaptate la panta mansardei sau combinate cu rafturi deschise.",
@@ -113,6 +114,37 @@ export const continutCategorii = {
       ],
     },
     factori: [...factoriComuni, "Tipul ușilor: batante, glisante sau dressing deschis."],
+    alegere: {
+      titlu: "Dressing deschis sau dressing pe tot peretele",
+      intro:
+        "Alegerea depinde mai puțin de gust și mai mult de spațiu. Dacă ai o cameră sau o nișă folosită doar pentru haine, merge un dressing deschis. Dacă mobila trebuie să stea în dormitor sau pe hol, un perete de dulapuri cu uși e mai practic.",
+      variante: [
+        {
+          titlu: "Dressing deschis",
+          sub: "Fără uși, într-o cameră sau într-o nișă",
+          puncte: [
+            "Vezi dintr-o privire tot ce ai, iar hainele se aerisesc.",
+            "Nu ai uși care să încurce sau să ocupe loc.",
+            "Cere ordine, pentru că tot ce e pe rafturi se vede.",
+            "Praful se așază pe haine și pe rafturi, deci merită sertare pentru lenjerie și pentru hainele purtate rar.",
+            "Are sens când ai o încăpere sau o nișă pe care o folosești doar pentru haine.",
+          ],
+        },
+        {
+          titlu: "Dressing pe tot peretele",
+          sub: "Corpuri de la podea la tavan, cu uși",
+          puncte: [
+            "Ușile ascund interiorul, deci camera arată ordonat și când dulapul e plin.",
+            "Hainele sunt ferite de praf și de lumină.",
+            "Ușile glisante nu cer loc în față, iar cele batante se deschid larg și arată tot interiorul.",
+            "Se potrivește într-un dormitor sau pe hol, unde dulapul face parte din cameră.",
+            "Folosește toată înălțimea peretelui, inclusiv partea de sus, bună pentru lucrurile de sezon.",
+          ],
+        },
+      ],
+      incheiere:
+        "Le poți și combina: corpuri cu uși pentru ce vrei să ascunzi și rafturi deschise pentru ce porți des. Spune-ne cât spațiu ai și ce ai de pus în el, iar în ofertă îți propunem varianta potrivită. Vezi și [dulapurile pe toată înălțimea](/dulapuri-la-comanda).",
+    },
     intrebari: [
       ...intrebariComune,
       {
@@ -141,7 +173,9 @@ export const continutCategorii = {
       "Dormitoare la comandă: dulapuri, paturi tapițate, noptiere, camere de copii și paturi rabatabile, făcute după dimensiunile camerei. Vezi proiectele.",
     intro:
       "În dormitor, mobila se gândește în jurul patului: cât loc rămâne pe laterale, unde încape dulapul, ce se întâmplă cu peretele din spatele tăbliei. În proiectele de mai jos vezi dormitoare, camere de copii și paturi tapițate.",
-    imagine: ["dormitor-mansarda-dulapuri-crem", 1],
+    titluSecundare: "Dormitoare din case și apartamente",
+    textSecundare:
+      "Dormitoare din proiecte mai mari, în care am făcut mobilă și pentru alte camere: dulapuri până la tavan, paturi tapițate și lumină integrată în jurul patului.",
     cumLucram: {
       titlu: "Cum se gândește un dormitor",
       paragrafe: [
@@ -182,12 +216,11 @@ export const continutCategorii = {
   living: {
     grupuriMateriale: ["pal", "mdf", "feronerie"],
     h1: "Mobilier de living la comandă",
-    title: "Mobilier living la comandă: pereți TV, biblioteci",
+    title: "Living la comandă: pereți TV, comode, biblioteci",
     description:
-      "Mobilier de living la comandă: pereți TV, comode, biblioteci, vitrine, mese din lemn masiv și piese din metal. Vezi proiectele realizate și cere ofertă.",
+      "Living la comandă: pereți TV, comode TV, biblioteci, vitrine și mese din lemn masiv, făcute după dimensiunile camerei tale. Vezi proiectele.",
     intro:
       "În living, mobila stă la vedere toată ziua. Un perete TV, o bibliotecă sau o vitrină încastrată dau caracter camerei și ascund cablurile, aparatele și lucrurile mărunte.",
-    imagine: ["perete-tv-alb-nisa-neagra", 1],
     cumLucram: {
       titlu: "Cum se gândește un living",
       paragrafe: [
@@ -228,12 +261,11 @@ export const continutCategorii = {
   hol: {
     grupuriMateriale: ["pal", "mdf", "feronerie"],
     h1: "Mobilier de hol la comandă",
-    title: "Mobilier de hol la comandă: dulapuri, cuiere",
+    title: "Mobilier hol la comandă: dulapuri, bănci, cuiere",
     description:
-      "Mobilier de hol la comandă: dulapuri până la tavan, bănci cu pantofar, cuiere, mobilier sub scară și balustrade. Vezi proiectele realizate și cere ofertă.",
+      "Mobilier hol la comandă: dulapuri până la tavan, bănci cu pantofar, cuiere și mobilier sub scară, făcute pe măsura holului tău. Vezi proiectele.",
     intro:
       "Holul e prima cameră în care intri și ultima din care ieși, deci mobila lui ține haine, încălțăminte, chei și uneori chiar mașina de spălat. Facem dulapuri, bănci, cuiere și mobilier sub scară pe măsura holului tău, în fabrica noastră din București.",
-    imagine: ["hol-dulapuri-bej-nisa-stejar-etajera-colt", 1],
     cumLucram: {
       titlu: "Cum se gândește un hol",
       paragrafe: [
@@ -298,7 +330,6 @@ export const continutCategorii = {
       "Mobilier de baie la comandă: corpuri suspendate, blat pentru lavoar, oglinzi iluminate și coloane înalte, făcute după dimensiunile băii. Vezi proiectele.",
     intro:
       "Într-o baie fiecare centimetru contează, iar țevile nu se mută după cum ne-ar conveni mobila. De aceea mobilierul se face pe măsura băii tale: corpuri sub lavoar, coloane înalte, oglinzi iluminate și rafturi, produse în fabrica noastră din București.",
-    imagine: ["baie-bej-riflaj-blat-lemn", 1],
     cumLucram: {
       titlu: "Cum se gândește o baie",
       paragrafe: [
@@ -565,7 +596,6 @@ export const continutCategorii = {
       "Mobilier comercial la comandă pentru birouri, recepții, showroom-uri și spații de vânzare. Vezi proiectele realizate și cere ofertă.",
     intro:
       "Într-un spațiu comercial, mobila lucrează pentru firmă: primește clienții la recepție, pune produsele în valoare, ține biroul în ordine. Se face după planul spațiului și după cum circulă oamenii prin el.",
-    imagine: ["birou-executiv-alb-lucios-furnir", 1],
     cumLucram: {
       titlu: "Cum se gândește un spațiu comercial",
       paragrafe: [

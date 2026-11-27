@@ -198,3 +198,10 @@
   object-fit: cover;
   border-radius: var(--raza);
 }
+
+.reper {
+  display: block;
+  margin-top: 2px;
+  color: var(--stone);
+  font-size: var(--text-mic);
+}

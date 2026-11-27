@@ -171,3 +171,46 @@
   margin-top: 28px;
   color: var(--stone);
 }
+
+.alegere {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.alegereIntro {
+  margin-top: 20px;
+  max-width: 62ch;
+}
+
+.variante {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.varianta {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--raza);
+}
+
+.variantaSub {
+  margin-top: 6px;
+  color: var(--stone);
+  font-size: var(--text-mic);
+}
+
+.varianta .factori {
+  margin-top: 20px;
+}
+
+.alegereIncheiere {
+  margin-top: 32px;
+}
+
+@media (max-width: 767px) {
+  .variante {
+    grid-template-columns: 1fr;
+  }
+}

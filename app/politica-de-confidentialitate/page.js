@@ -45,8 +45,7 @@ export default function PoliticaConfidentialitate() {
       <h2>De ce le folosim</h2>
       <p>
         Folosim datele doar ca să te contactăm în legătură cu cererea ta și ca să pregătim oferta.
-        Temeiul este acordul tău, dat prin bifa din formular, și pașii făcuți la cererea ta înainte de
-        încheierea unui contract.
+        Temeiul sunt pașii făcuți la cererea ta, înainte de încheierea unui contract.
       </p>
 
       <h2>Cui le transmitem</h2>

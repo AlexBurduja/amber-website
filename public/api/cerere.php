@@ -149,6 +149,17 @@ function prea_multe(string $dir, string $ip): bool
     return count($lista) > RATA_MAXIM;
 }
 
+// Notează motivul unei erori de trimitere într-un fișier din folderul privat (lângă config.php), în afara
+// public_html. Doar data și motivul tehnic (de ex. „SMTP Error: Could not authenticate.”): fără nume,
+// telefon sau alte date ale clientului. Dacă folderul nu se poate scrie, nu face nimic.
+function jurnal_eroare(string $caleConfig, string $motiv): void
+{
+    $fisier = dirname($caleConfig) . '/cerere-erori.log';
+    if (is_file($fisier) && (int) @filesize($fisier) > MB) @unlink($fisier); // nu crește la nesfârșit
+    $motiv = mb_substr(trim(preg_replace('/\s+/', ' ', $motiv)), 0, 300);
+    @file_put_contents($fisier, date('Y-m-d H:i:s') . ' ' . $motiv . "\n", FILE_APPEND | LOCK_EX);
+}
+
 function e(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -248,7 +259,6 @@ $valori = [
     'localitate' => mb_substr(text('localitate'), 0, 120),
     'detalii' => text('detalii'),
     'buget' => in_array(text('buget'), BUGETE, true) ? text('buget') : '',
-    'acord' => text('acord') === 'da',
     'domeniu' => $domeniu,
     'mobila' => $mobila,
     'forma' => $forma,
@@ -262,7 +272,6 @@ if (mb_strlen($valori['nume']) < 2) $erori['nume'] = 'Scrie-ne numele tău.';
 if ($valori['telefon'] === '') $erori['telefon'] = 'Scrie-ne un număr de telefon la care te putem suna.';
 elseif (!telefon_valid($valori['telefon'])) $erori['telefon'] = 'Numărul nu pare corect. Folosește formatul 07xx xxx xxx sau +40 7xx xxx xxx.';
 if (!$mobila) $erori['mobila'] = 'Alege tipul de mobilă.';
-if (!$valori['acord']) $erori['acord'] = 'Avem nevoie de acordul tău ca să folosim datele pentru ofertă.';
 
 $dimensiuni = [];
 foreach ($campuri as $c) {
@@ -304,6 +313,7 @@ $caleConfig = getenv('AMBER_CONFIG') ?: dirname(rtrim($_SERVER['DOCUMENT_ROOT'],
 $config = is_file($caleConfig) ? require $caleConfig : null;
 if (!is_array($config) || empty($config['smtp_gazda']) || empty($config['de_la']) || empty($config['catre'])) {
     error_log('[cerere-oferta] Lipsește sau e incomplet fișierul de configurare: ' . $caleConfig);
+    jurnal_eroare($caleConfig, 'Lipsește sau e incomplet fișierul de configurare.');
     raspunde(['stare' => 'eroare', 'mesaj' => MESAJ_TEHNIC, 'valori' => $valori, 'aveaFisiere' => $aveaFisiere]);
 }
 
@@ -367,6 +377,8 @@ try {
     $mail->send();
 } catch (Throwable $ex) {
     error_log('[cerere-oferta] Cererea nu a putut fi trimisă: ' . $ex->getMessage());
+    // Motivul SMTP (autentificare, conexiune, certificat…), fără datele clientului.
+    jurnal_eroare($caleConfig, 'Trimitere eșuată: ' . $ex->getMessage());
     raspunde(['stare' => 'eroare', 'mesaj' => MESAJ_TEHNIC, 'valori' => $valori, 'aveaFisiere' => $aveaFisiere]);
 }
 

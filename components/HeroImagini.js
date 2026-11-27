@@ -4,9 +4,21 @@ import Image from "@/components/Imagine";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
+import { sizesAcoperire } from "@/lib/sizes";
 import styles from "./HeroImagini.module.css";
 
 const INTERVAL = 7000;
+
+// Pe desktop, caseta are cel mult 820px înălțime și circa 58% din lățime: poza se desenează la
+// 820 × raport, până când 58vw ajunge mai mare. Sub 1024px caseta e pe toată lățimea, la 4:3.
+function sizes(img) {
+  const dinInaltime = Math.ceil((820 * img.latime) / img.inaltime);
+  return [
+    `(min-width: ${Math.ceil(dinInaltime / 0.58)}px) 58vw`,
+    `(min-width: 1024px) ${dinInaltime}px`,
+    sizesAcoperire(img, [["", "100vw", 4 / 3]]),
+  ].join(", ");
+}
 
 // Alternanță între poze reale din proiecte, cu zoom foarte lent pe poza activă.
 // Prima poză e cea principală (LCP); celelalte se încarcă abia după ce pagina s-a încărcat.
@@ -60,7 +72,7 @@ export default function HeroImagini({ slideuri }) {
               src={s.imagine.src}
               alt={i === activ ? s.imagine.alt : ""}
               fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
+              sizes={sizes(s.imagine)}
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
               className={styles.img}

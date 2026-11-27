@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle, WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import { trimiteCerere } from "@/lib/trimite-cerere";
 import { eveniment } from "@/components/Statistici";
+import { contact, linkTelefon, linkWhatsapp } from "@/lib/site";
 import {
   MB,
   bugete,
@@ -107,6 +108,8 @@ export default function FormularOferta() {
       confirmare.current?.focus();
       return;
     }
+    // Trimiterea a eșuat (problemă tehnică, rețea căzută, prea multe cereri), nu doar un câmp greșit.
+    if (stare.stare === "eroare" && stare.mesaj) eveniment("cerere-eroare");
     if (stare.stare !== "eroare" || !stare.erori) return;
     const primul = Object.keys(stare.erori)[0];
     if (primul) formular.current?.querySelector(`[name="${primul}"], [data-camp="${primul}"]`)?.focus();
@@ -188,7 +191,6 @@ export default function FormularOferta() {
       nume: String(fd.get("nume") ?? ""),
       telefon: String(fd.get("telefon") ?? ""),
       mobila: fd.getAll("mobila"),
-      acord: fd.get("acord") === "da",
     });
     for (const c of campuri) {
       const r = valideazaDimensiune(fd.get(`dim_${c.nume}`), c);
@@ -241,10 +243,24 @@ export default function FormularOferta() {
       noValidate
     >
       {stare.mesaj ? (
-        <p className={styles.mesajEroare} role="alert">
+        <div className={styles.mesajEroare} role="alert">
           <WarningCircle size={22} weight="fill" aria-hidden="true" />
-          {stare.mesaj}
-        </p>
+          <div>
+            <p>{stare.mesaj}</p>
+            <p className={styles.altaCale}>Datele rămân completate în formular. Până încerci din nou, ne poți contacta și direct:</p>
+            <ul className={styles.alternative}>
+              <li>
+                <a href={linkTelefon(contact.telefon)}>Sună: {contact.telefon}</a>
+              </li>
+              <li>
+                <a href={linkWhatsapp(contact.whatsapp)}>WhatsApp</a>
+              </li>
+              <li>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       ) : null}
 
       {/* 1. Datele tale */}
@@ -359,11 +375,12 @@ export default function FormularOferta() {
       {campuri.length ? (
         <section className={styles.sectiune} aria-labelledby="sectiune-dimensiuni">
           <h2 id="sectiune-dimensiuni" className={styles.titluSectiune}>
-            Dimensiuni <span className={styles.optional}>(opțional, dar ne ajută mult)</span>
+            Dimensiuni <span className={styles.optional}>(opțional)</span>
           </h2>
           <p className={styles.ajutorSectiune}>
-            Ajung valori aproximative, în centimetri. Cu ele îți putem face o estimare mai apropiată
-            de prețul final. Măsurătorile exacte le facem noi, după semnarea contractului.
+            Nu sunt obligatorii, dar ne ajută să-ți dăm o ofertă mai exactă. Ajung valori
+            aproximative, în centimetri. Măsurătorile exacte le facem noi, după semnarea
+            contractului.
           </p>
 
           {tip === "Bucătărie" ? (
@@ -600,28 +617,6 @@ export default function FormularOferta() {
         <input id="site_web" name="site_web" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className={styles.camp}>
-        <label className={styles.acord}>
-          <input
-            type="checkbox"
-            name="acord"
-            value="da"
-            required
-            defaultChecked={valori.acord}
-            aria-invalid={erori.acord ? true : undefined}
-            aria-describedby={descris(erori.acord && "acord-eroare")}
-          />
-          <span>
-            Sunt de acord ca datele mele să fie folosite pentru a primi o ofertă, conform{" "}
-            <Link href="/politica-de-confidentialitate" className="link">
-              politicii de confidențialitate
-            </Link>
-            .
-          </span>
-        </label>
-        <Eroare id="acord-eroare">{erori.acord}</Eroare>
-      </div>
-
       <div className={styles.final}>
         <button type="submit" className={styles.trimite} disabled={seTrimite || lucreaza > 0}>
           {seTrimite ? "Se trimite…" : lucreaza ? "Pregătim fișierele…" : "Trimite cererea"}
@@ -629,6 +624,13 @@ export default function FormularOferta() {
         <p className={styles.notaEstimare}>
           Prima ofertă e estimativă, pe baza datelor de mai sus. Prețul final îl confirmăm după
           măsurătorile exacte, făcute după semnarea contractului.
+        </p>
+        <p className={styles.notaEstimare}>
+          Folosim datele doar ca să te contactăm și să pregătim oferta, conform{" "}
+          <Link href="/politica-de-confidentialitate" className="link">
+            politicii de confidențialitate
+          </Link>
+          .
         </p>
       </div>
     </form>

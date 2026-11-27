@@ -37,14 +37,17 @@ export function metadataCategorie(slug) {
   };
 }
 
-function GrilaProiecte({ proiecte }) {
+function GrilaProiecte({ proiecte, categorie }) {
   return (
     <ul className={styles.grila}>
-      {proiecte.map((p) => (
-        <li key={p.slug}>
-          <CardProiect proiect={p} arataCategoria={false} />
-        </li>
-      ))}
+      {proiecte.map((p) => {
+        const nr = p.pozaPeCategorie?.[categorie];
+        return (
+          <li key={p.slug}>
+            <CardProiect proiect={p} imagine={nr && imagineDupaNumar(p.slug, nr)} arataCategoria={false} />
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -57,7 +60,8 @@ export default function PaginaCategorie({ slug }) {
   const doar3d = proprii.filter((p) => p.proiect3d);
   // Paginile pe tip de piesă adună proiecte din mai multe categorii: fără subgrupurile lor.
   const grupuri = cat.proiecte ? [] : grupeaza(reale);
-  const img = imagineDupaNumar(...c.imagine);
+  // Categoriile au coperta în data/proiecte.js; paginile pe tip de piesă, `imagine` în data/categorii.js.
+  const img = imagineDupaNumar(...(cat.coperta ?? c.imagine));
 
   return (
     <>
@@ -102,12 +106,12 @@ export default function PaginaCategorie({ slug }) {
           grupuri.map((g) => (
             <div key={g.nume} className={styles.grup}>
               <h3 className={styles.titluGrup}>{g.nume}</h3>
-              <GrilaProiecte proiecte={g.proiecte} />
+              <GrilaProiecte proiecte={g.proiecte} categorie={slug} />
             </div>
           ))
         ) : (
           <div className={styles.grup}>
-            <GrilaProiecte proiecte={reale} />
+            <GrilaProiecte proiecte={reale} categorie={slug} />
           </div>
         )}
 
@@ -115,7 +119,7 @@ export default function PaginaCategorie({ slug }) {
           <div className={styles.grup}>
             <h3 className={styles.titluGrup}>{c.titluSecundare}</h3>
             {c.textSecundare ? <p className={`text-lung ${styles.textGrup}`}>{c.textSecundare}</p> : null}
-            <GrilaProiecte proiecte={secundare} />
+            <GrilaProiecte proiecte={secundare} categorie={slug} />
           </div>
         ) : null}
 
@@ -125,7 +129,7 @@ export default function PaginaCategorie({ slug }) {
             <p className={`text-lung ${styles.textGrup}`}>
               Randări ale unor proiecte, fără poze ale mobilei realizate.
             </p>
-            <GrilaProiecte proiecte={doar3d} />
+            <GrilaProiecte proiecte={doar3d} categorie={slug} />
           </div>
         ) : null}
       </section>
@@ -167,6 +171,29 @@ export default function PaginaCategorie({ slug }) {
           </div>
         </div>
       </section>
+
+      {c.alegere ? (
+        <section className={`container ${styles.alegere}`} aria-labelledby="alegere-titlu">
+          <h2 id="alegere-titlu">{c.alegere.titlu}</h2>
+          <p className={`text-lung ${styles.alegereIntro}`}>{c.alegere.intro}</p>
+          <div className={styles.variante}>
+            {c.alegere.variante.map((v) => (
+              <div key={v.titlu} className={styles.varianta}>
+                <h3>{v.titlu}</h3>
+                <p className={styles.variantaSub}>{v.sub}</p>
+                <ul className={styles.factori}>
+                  {v.puncte.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className={`text-lung ${styles.alegereIncheiere}`}>
+            <TextCuLinkuri text={c.alegere.incheiere} />
+          </p>
+        </section>
+      ) : null}
 
       {c.grupuriMateriale ? <MaterialeFeronerie grupuri={c.grupuriMateriale} fundal="white" /> : null}
 

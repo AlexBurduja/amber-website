@@ -67,7 +67,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Subsol />
-        <CtaMobil telefon={contact.telefon} />
+        <CtaMobil telefon={contact.telefon} whatsapp={contact.whatsapp} />
         <Statistici />
         <JsonLd date={schemaFirma()} />
       </body>

@@ -5,15 +5,21 @@
 // comparator: pe o randare cu pereche, unghiurile sunt apropiate și perechea se arată cu slider.
 // proiect3d: true când proiectul are doar randări.
 // grup: subgrupul de pe pagina categoriei. categoriiSecundare: proiectul apare și pe paginile acestor categorii.
+// pozaPeCategorie (opțional, pe proiect): { categorie: număr poză }, poza de pe card în pagina acelei
+// categorii, când prima poză arată altă cameră.
+// coperta (pe categorie): [slug de proiect, numărul pozei]. Apare în „Ce facem” de pe homepage, pe
+// /mobila-la-comanda și în antetul paginii de categorie. Se alege manual: poză reală din categorie,
+// ordonată, alta decât cele din hero; pentru caseta mare (Bucătării), cât mai aproape de 2400px lățime (minimum 2000px).
+// copertaPozitie (opțional): object-position, când decupajul din centru taie mobila.
 
 export const categorii = [
-  { slug: "bucatarii", nume: "Bucătării", pagina: "/bucatarii-la-comanda" },
-  { slug: "dressinguri", nume: "Dressinguri", pagina: "/dressinguri-la-comanda" },
-  { slug: "dormitoare", nume: "Dormitoare", pagina: "/dormitoare-la-comanda" },
-  { slug: "living", nume: "Living", pagina: "/living-la-comanda" },
-  { slug: "hol", nume: "Hol", pagina: "/mobilier-hol-la-comanda" },
-  { slug: "baie", nume: "Baie", pagina: "/mobilier-baie-la-comanda" },
-  { slug: "comercial", nume: "Comercial", pagina: "/mobilier-comercial" },
+  { slug: "bucatarii", nume: "Bucătării", pagina: "/bucatarii-la-comanda", coperta: ["casa-luce-paulesti", 2], copertaPozitie: "12% 65%" },
+  { slug: "dressinguri", nume: "Dressinguri", pagina: "/dressinguri-la-comanda", coperta: ["dormitor-mansarda-dulapuri-crem", 3] },
+  { slug: "dormitoare", nume: "Dormitoare", pagina: "/dormitoare-la-comanda", coperta: ["casa-magnolia-paulesti", 4] },
+  { slug: "living", nume: "Living", pagina: "/living-la-comanda", coperta: ["perete-tv-furnir-nuc-vitrina", 1] },
+  { slug: "hol", nume: "Hol", pagina: "/mobilier-hol-la-comanda", coperta: ["hol-dulapuri-bej-nisa-stejar-etajera-colt", 1], copertaPozitie: "50% 100%" },
+  { slug: "baie", nume: "Baie", pagina: "/mobilier-baie-la-comanda", coperta: ["baie-crem-mat-lavoar-piatra", 1], copertaPozitie: "50% 100%" },
+  { slug: "comercial", nume: "Comercial", pagina: "/mobilier-comercial", coperta: ["florarie-topoloveni", 8], copertaPozitie: "50% 100%" },
 ];
 
 // Pagini pe tip de piesă, care adună proiecte din mai multe categorii. `proiecte` = slug-urile afișate
@@ -1467,6 +1473,8 @@ export const proiecte = [
   {
     slug: "casa-luce-paulesti",
     categorie: "living",
+    categoriiSecundare: ["bucatarii"],
+    pozaPeCategorie: { bucatarii: 2 },
     grup: "Pereți TV și mobilier de living",
     colaborare: { nume: "CR Design", url: "https://cr-design.ro/proiecte/proiect.php?dp=casa-luce-paulesti-prahova" },
     titlu: "Casa Luce, Păulești",
@@ -1487,6 +1495,8 @@ export const proiecte = [
   {
     slug: "casa-magnolia-paulesti",
     categorie: "living",
+    categoriiSecundare: ["dormitoare"],
+    pozaPeCategorie: { dormitoare: 4 },
     grup: "Pereți TV și mobilier de living",
     colaborare: { nume: "CR Design", url: "https://cr-design.ro/proiecte/proiect.php?dp=casa-magnolia" },
     titlu: "Casa Magnolia, Păulești",
@@ -1508,6 +1518,8 @@ export const proiecte = [
   {
     slug: "apartament-plaza-bucuresti",
     categorie: "living",
+    categoriiSecundare: ["dormitoare"],
+    pozaPeCategorie: { dormitoare: 4 },
     grup: "Pereți TV și mobilier de living",
     colaborare: { nume: "CR Design", url: "https://cr-design.ro/proiecte/proiect.php?dp=apartament-plaza-bucuresti" },
     titlu: "Apartament Plaza, București",
@@ -1964,9 +1976,7 @@ export const proiecte = [
     imagini: [
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-01.jpg", alt: "Florărie cu mese-expozor rotunde burgundy, rafturi metalice negre și vitrină cu ramă neagră", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-02.jpg", alt: "Vitrină cu ramă neagră și grilaj, plină de flori, văzută dinspre intrare", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
-      { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-03.jpg", alt: "Recepție cu tejghea burgundy cu blat cu aspect de marmură, în fundalul sălii", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-04.jpg", alt: "Tejghea de recepție burgundy și raft cu hârtie colorată de ambalat, în spate", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
-      { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-05.jpg", alt: "Corpuri burgundy cu polițe deschise și tejghea cu blat alb, lângă un corp din decor de lemn", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-06.jpg", alt: "Raft metalic negru pe mai multe niveluri, cu plante în ghivece, lângă fereastră", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-07.jpg", alt: "Perete de cuburi deschise din decor de lemn în fața ferestrei, cu accente burgundy", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },
       { src: "/proiecte/florarie-topoloveni/florarie-topoloveni-08.jpg", alt: "Colț de lucru cu masă albă lângă recepție și corpuri burgundy cu polițe", tip: "foto_reala", sursa: "amber", latime: 2000, inaltime: 1333 },

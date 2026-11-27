@@ -18,6 +18,7 @@ import {
   contact,
   linkTelefon,
   linkWhatsapp,
+  reperText,
   site,
 } from "@/lib/site";
 import styles from "./page.module.css";
@@ -132,6 +133,9 @@ export default function Contact() {
             {(adresaText || dev) && (
               <Rand icon={MapPin} eticheta="Adresa">
                 {adresaText ?? <Todo>adresa showroom-ului, exact ca în Google Business</Todo>}
+                {reperText(contact.adresaShowroom) ? (
+                  <span className={styles.reper}>{reperText(contact.adresaShowroom)}</span>
+                ) : null}
               </Rand>
             )}
             {(contact.program || dev) && (

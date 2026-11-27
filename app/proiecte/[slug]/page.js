@@ -12,9 +12,20 @@ import { Galerie, ButonImagine } from "@/components/Galerie";
 import { proiectePublicate } from "@/data/proiecte";
 import { categorie, perechi, proiectDupaSlug } from "@/lib/proiecte";
 import { scurteaza, primaPropozitie } from "@/lib/text";
+import { sizesAcoperire } from "@/lib/sizes";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
+
+// Casetele din galerie (.galerieGrila în page.module.css): cu număr impar de poze, prima ocupă toată
+// lățimea, la 16:9; restul stau câte două, la 4:3.
+function sizesMiniatura(img, lata) {
+  const raport = lata ? 16 / 9 : 4 / 3;
+  return sizesAcoperire(img, [
+    ["(min-width: 1360px)", lata ? 1280 : 630, raport],
+    ["", lata ? "100vw" : "50vw", raport],
+  ]);
+}
 
 export function generateStaticParams() {
   return proiectePublicate.map((p) => ({ slug: p.slug }));
@@ -134,7 +145,7 @@ export default async function PaginaProiect({ params }) {
                       src={img.src}
                       alt={img.alt}
                       fill
-                      sizes="(min-width: 1024px) 620px, 50vw"
+                      sizes={sizesMiniatura(img, i === 0 && restul.length % 2 === 1)}
                       className={styles.imgMiniatura}
                     />
                     {img.tip === "randare" ? <Eticheta3D /> : null}

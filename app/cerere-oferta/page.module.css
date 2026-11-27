@@ -135,3 +135,8 @@
     margin-top: 0;
   }
 }
+
+.reper {
+  display: block;
+  margin-top: 2px;
+}

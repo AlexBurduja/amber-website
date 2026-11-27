@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Todo from "./Todo";
 import { categorii, paginiProduse } from "@/data/proiecte";
-import { adresaText, contact, site, linkTelefon, linkWhatsapp } from "@/lib/site";
+import { adresaText, contact, reperText, site, linkTelefon, linkWhatsapp } from "@/lib/site";
 import styles from "./Subsol.module.css";
 
 const linkuriSite = [
@@ -89,6 +89,9 @@ export default function Subsol() {
                 <li className={styles.adresa}>
                   <span className={styles.etichetaAdresa}>Showroom</span>
                   {adresaText(contact.adresaShowroom)}
+                  {reperText(contact.adresaShowroom) ? (
+                    <span className={styles.reper}>{reperText(contact.adresaShowroom)}</span>
+                  ) : null}
                 </li>
               ) : null}
               {contact.adresaFabrica ? (

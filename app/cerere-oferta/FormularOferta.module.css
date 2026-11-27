@@ -172,25 +172,6 @@
   color: var(--stone);
 }
 
-.acord {
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  gap: 12px;
-  align-items: start;
-  font-family: var(--font-text), system-ui, sans-serif !important;
-  font-weight: 400 !important;
-  font-size: 0.9375rem !important;
-  cursor: pointer;
-}
-
-.acord input {
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-  accent-color: var(--ink);
-  cursor: pointer;
-}
-
 .eroare {
   color: #b3261e;
   font-size: var(--text-mic);
@@ -210,6 +191,42 @@
 .mesajEroare svg {
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.mesajEroare p {
+  margin: 0;
+}
+
+.altaCale {
+  margin-top: 10px !important;
+  color: var(--ink);
+}
+
+.alternative {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alternative a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--raza);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.alternative a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .capcana {

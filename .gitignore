@@ -52,3 +52,5 @@ capturi/media-noi/
 /ftp.local.json
 /.urcare.json
 /backup-public_html/
+.deploy-manifest.txt
+de-sters-de-pe-server.txt

@@ -127,7 +127,7 @@ export default function MobilaLaComanda() {
         <h2 id="categorii-titlu">Ce mobilă facem</h2>
         <ul className={styles.lista}>
           {categorii.map((c) => {
-            const img = imagineDupaNumar(...continutCategorii[c.slug].imagine);
+            const img = imagineDupaNumar(...c.coperta);
             const n = numarProiecte(c.slug);
             return (
               <li key={c.slug} className={styles.rand}>
@@ -139,6 +139,7 @@ export default function MobilaLaComanda() {
                       fill
                       sizes="(min-width: 768px) 360px, 100vw"
                       className={styles.randImg}
+                      style={{ objectPosition: c.copertaPozitie }}
                     />
                   </div>
                   <div className={styles.randText}>

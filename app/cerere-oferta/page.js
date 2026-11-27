@@ -3,7 +3,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Todo from "@/components/Todo";
 import FormularOferta from "./FormularOferta";
 import { tipuriMobila } from "@/lib/cerere";
-import { adresaText, contact, linkTelefon, linkWhatsapp } from "@/lib/site";
+import { adresaText, contact, linkTelefon, linkWhatsapp, reperText } from "@/lib/site";
 import styles from "./page.module.css";
 import { og } from "@/lib/metadata";
 
@@ -69,8 +69,11 @@ export default function CerereOferta() {
             <h2 className={styles.titluAlternativ}>Vrei să discutăm în detaliu?</h2>
             <p>
               Te așteptăm în showroom
-              {contact.adresaShowroom ? `, pe ${adresaText(contact.adresaShowroom)}` : null}. Acolo
-              putem vorbi pe larg despre spațiu, materiale și finisaje.{" "}
+              {contact.adresaShowroom ? `, pe ${adresaText(contact.adresaShowroom)}` : null}.
+              {reperText(contact.adresaShowroom) ? (
+                <span className={styles.reper}>{reperText(contact.adresaShowroom)}</span>
+              ) : null}
+              Acolo putem vorbi pe larg despre spațiu, materiale și finisaje.{" "}
               <Link href="/contact" className="link">
                 Detalii de contact
               </Link>

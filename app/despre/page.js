@@ -4,14 +4,14 @@ import Todo from "@/components/Todo";
 import Fabrica from "@/components/Fabrica";
 import BandaOferta from "@/components/BandaOferta";
 import { categorii } from "@/data/proiecte";
-import { adresaText, contact, site } from "@/lib/site";
+import { adresaText, contact, reperText, site } from "@/lib/site";
 import { og } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Despre Amber Creativity, producător de mobilă",
+  title: "Producător de mobilă la comandă în București",
   description:
-    "Amber Creativity e producător de mobilier la comandă, cu fabrică proprie în București și o echipă cu peste 12 ani de experiență în producția de mobilier.",
+    "Amber Creativity: producător de mobilă la comandă, cu fabrică proprie în București și o echipă cu peste 12 ani de experiență în producția de mobilier.",
   alternates: { canonical: "/despre" },
   openGraph: og("/despre"),
 };
@@ -83,7 +83,12 @@ export default function Despre() {
             {contact.adresaShowroom ? (
               <div>
                 <dt>Showroom, deschis publicului</dt>
-                <dd>{adresaText(contact.adresaShowroom)}</dd>
+                <dd>
+                  {adresaText(contact.adresaShowroom)}
+                  {reperText(contact.adresaShowroom) ? (
+                    <span className={styles.reper}>{reperText(contact.adresaShowroom)}</span>
+                  ) : null}
+                </dd>
               </div>
             ) : null}
           </dl>

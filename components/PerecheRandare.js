@@ -2,7 +2,17 @@ import Link from "next/link";
 import Image from "@/components/Imagine";
 import Eticheta3D from "./Eticheta3D";
 import Comparator from "./Comparator";
+import { sizesAcoperire } from "@/lib/sizes";
 import styles from "./PerecheRandare.module.css";
+
+// Casetele sunt la 4:3: câte două (cel mult 632px), iar sub 640px una sub alta.
+function sizes(img) {
+  return sizesAcoperire(img, [
+    ["(min-width: 1360px)", 632, 4 / 3],
+    ["(min-width: 640px)", "50vw", 4 / 3],
+    ["", "100vw", 4 / 3],
+  ]);
+}
 
 // Randarea alături de poza reală a aceluiași spațiu. Comutatorul folosește butoane radio
 // native, deci merge fără JavaScript și se folosește de la tastatură.
@@ -42,11 +52,7 @@ export default function PerecheRandare({ id, titlu, text, perechi, arataLinkProi
             <div key={p.randare.src} className={styles.pereche} data-pereche={i}>
               {p.randare.comparator ? (
                 <figure className={styles.figuraComparator}>
-                  <Comparator
-                    randare={p.randare}
-                    realizat={p.realizat}
-                    sizes="(min-width: 1024px) 900px, 100vw"
-                  />
+                  <Comparator randare={p.randare} realizat={p.realizat} />
                   <figcaption className={styles.legenda}>
                     Trage sertarul galben: în stânga e randarea, în dreapta mobila realizată.
                   </figcaption>
@@ -59,7 +65,7 @@ export default function PerecheRandare({ id, titlu, text, perechi, arataLinkProi
                       src={p.randare.src}
                       alt={p.randare.alt}
                       fill
-                      sizes="(min-width: 1024px) 620px, (min-width: 640px) 50vw, 100vw"
+                      sizes={sizes(p.randare)}
                       className={styles.img}
                     />
                     <Eticheta3D />
@@ -72,7 +78,7 @@ export default function PerecheRandare({ id, titlu, text, perechi, arataLinkProi
                       src={p.realizat.src}
                       alt={p.realizat.alt}
                       fill
-                      sizes="(min-width: 1024px) 620px, (min-width: 640px) 50vw, 100vw"
+                      sizes={sizes(p.realizat)}
                       className={styles.img}
                     />
                   </div>

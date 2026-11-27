@@ -13,6 +13,7 @@ import { categorii } from "@/data/proiecte";
 import { imagineDupaNumar, numarProiecte, perechi, proiectDupaSlug } from "@/lib/proiecte";
 import styles from "./page.module.css";
 import { og } from "@/lib/metadata";
+import { sizesAcoperire } from "@/lib/sizes";
 
 export const metadata = {
   title: { absolute: "Mobilă la comandă din fabrica proprie, București | Amber" },
@@ -29,19 +30,30 @@ const slideuriHero = [
   ["dormitor-crem-tablie-capitonata", 1],
 ].map(([slug, nr]) => ({ slug, titlu: proiectDupaSlug(slug).titlu, imagine: imagineDupaNumar(slug, nr) }));
 
+// Doar așezarea în mozaic; poza fiecărei categorii e câmpul `coperta` din data/proiecte.js.
 const mozaic = [
-  { categorie: "bucatarii", zona: "a", imagine: ["bucatarie-verde-inchis-riflaj-insula", 1] },
-  { categorie: "dormitoare", zona: "b", imagine: ["dormitor-mansarda-dulapuri-crem", 1] },
-  { categorie: "living", zona: "c", imagine: ["perete-tv-alb-nisa-neagra", 1] },
-  { categorie: "hol", zona: "d", imagine: ["hol-dulapuri-bej-nisa-stejar-etajera-colt", 1] },
-  { categorie: "baie", zona: "e", imagine: ["baie-bej-riflaj-blat-lemn", 1] },
-  { categorie: "dressinguri", zona: "f", imagine: ["dressing-birou-masa-machiaj", 2] },
-  { categorie: "comercial", zona: "g", imagine: ["birou-executiv-alb-lucios-furnir", 1] },
+  { categorie: "bucatarii", zona: "a" },
+  { categorie: "dormitoare", zona: "b" },
+  { categorie: "living", zona: "c" },
+  { categorie: "hol", zona: "d" },
+  { categorie: "baie", zona: "e" },
+  { categorie: "dressinguri", zona: "f" },
+  { categorie: "comercial", zona: "g" },
 ];
+
+// Cu object-fit: cover, o poză mai lată decât caseta se afișează mai lată decât ea, deci `sizes`
+// trebuie să dea lățimea pozei, nu a casetei. Pe desktop casetele au înălțime fixă: pentru poză
+// rămân 680px în cea mare și 189px în cele mici, iar lățimea lor e cel mult 620px, respectiv 320px
+// (vezi .mozaic în page.module.css). Sub 1024px casetele sunt mai late decât pozele.
+function sizesCoperta(img, mare) {
+  const [latimeCaseta, inaltimeCaseta] = mare ? [620, 680] : [320, 189];
+  const desktop = Math.ceil(Math.max(latimeCaseta, (inaltimeCaseta * img.latime) / img.inaltime));
+  return `(min-width: 1024px) ${desktop}px, ${mare ? "100vw" : "50vw"}`;
+}
 
 const proiecteAlese = [
   "bucatarie-verde-inchis-riflaj-insula",
-  "perete-tv-alb-nisa-neagra",
+  "casa-magnolia-paulesti",
   "dormitor-mansarda-dulapuri-crem",
   "camera-fetita-roz-pat-casuta",
   "baie-alba-blat-suspendat-oglinda",
@@ -56,10 +68,22 @@ const perechiAlese = [
   ["bucatarie-gri-albastru-lamele-lemn", "Bucătărie gri-albastru"],
 ];
 
+// Casetele pozelor din .detaliiGrila (page.module.css), pe desktop: [lățime, înălțime] fără textul de
+// sub poză. „a” și „c” sunt cele înalte. Sub 1024px: „a” pe toată lățimea, restul câte două, la 4:3.
+const caseteDetalii = { a: [305, 490], b: [630, 220], c: [305, 490], d: [305, 180], e: [305, 180] };
+
+function sizesDetaliu(img, zona) {
+  const [latime, inaltime] = caseteDetalii[zona];
+  return sizesAcoperire(img, [
+    ["(min-width: 1024px)", latime, latime / inaltime],
+    ["", zona === "a" ? "100vw" : "50vw", 4 / 3],
+  ]);
+}
+
 const detalii = [
-  { zona: "a", slug: "masa-lemn-rasina-albastra", nr: 2, text: "Lemn masiv cu rășină turnată în golurile naturale." },
+  { zona: "a",slug: "masa-lemn-rasina-albastra", nr: 2, text: "Lemn masiv cu rășină turnată în golurile naturale." },
   { zona: "c", slug: "bucatarie-verde-inchis-riflaj-insula", nr: 4, text: "Front riflat verde, cu buton negru." },
-  { zona: "b", slug: "baie-bej-riflaj-blat-lemn", nr: 3, text: "Sertare riflate într-o baie bej." },
+  { zona: "b", slug: "camera-fetita-roz-biblioteca-cu-arcade", nr: 6, text: "Front riflat roz, cu butoni aurii.", pozitie: "50% 20%" },
   { zona: "d", slug: "dormitor-mansarda-impletitura-turcoaz", nr: 4, text: "Mască de calorifer cu panouri din împletitură." },
   { zona: "e", slug: "bucatarie-verde-menta-clasica", nr: 3, text: "Sertar verde mentă cu front cu ramă." },
 ];
@@ -98,7 +122,7 @@ export default function Acasa() {
           <ul className={styles.mozaic}>
             {mozaic.map((m) => {
               const c = categorii.find((x) => x.slug === m.categorie);
-              const img = imagineDupaNumar(...m.imagine);
+              const img = imagineDupaNumar(...c.coperta);
               const n = numarProiecte(m.categorie);
               return (
                 <li
@@ -112,12 +136,9 @@ export default function Acasa() {
                         src={img.src}
                         alt=""
                         fill
-                        sizes={
-                          m.zona === "a"
-                            ? "(min-width: 1024px) 640px, 100vw"
-                            : "(min-width: 1024px) 320px, 50vw"
-                        }
+                        sizes={sizesCoperta(img, m.zona === "a")}
                         className={styles.celulaImg}
+                        style={{ objectPosition: c.copertaPozitie }}
                       />
                     </div>
                     <span className={styles.celulaText}>
@@ -146,14 +167,7 @@ export default function Acasa() {
         <RandProiecte eticheta="Proiecte realizate">
           {proiecteAlese.map((slug) => {
             const p = proiectDupaSlug(slug);
-            return (
-              <CardProiect
-                key={slug}
-                proiect={p}
-                mod="rand"
-                sizes="(min-width: 768px) 640px, 82vw"
-              />
-            );
+            return <CardProiect key={slug} proiect={p} mod="rand" />;
           })}
         </RandProiecte>
       </section>
@@ -186,8 +200,9 @@ export default function Acasa() {
                         src={img.src}
                         alt={img.alt}
                         fill
-                        sizes="(min-width: 1024px) 600px, 50vw"
+                        sizes={sizesDetaliu(img, d.zona)}
                         className={styles.detaliuImg}
+                        style={{ objectPosition: d.pozitie }}
                       />
                     </div>
                     <p className={styles.detaliuText}>

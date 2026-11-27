@@ -9,7 +9,13 @@
     bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 30;
     display: flex;
+    align-items: center;
     gap: 8px;
+    pointer-events: none;
+  }
+
+  .grup,
+  .whatsapp {
     opacity: 0;
     transform: translateY(16px);
     pointer-events: none;
@@ -18,15 +24,22 @@
       transform 0.3s var(--ease);
   }
 
-  .bara[data-vizibil] {
+  .grup[data-vizibil],
+  .whatsapp[data-vizibil] {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
 }
 
+.grup {
+  display: flex;
+  gap: 8px;
+}
+
 .oferta,
-.telefon {
+.telefon,
+.whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,8 +64,17 @@
   color: var(--white);
 }
 
+/* Discret: alb cu margine fină, ca să nu concureze cu „Cere ofertă”. */
+.whatsapp {
+  width: 46px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
 .oferta:focus-visible,
-.telefon:focus-visible {
+.telefon:focus-visible,
+.whatsapp:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }

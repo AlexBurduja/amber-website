@@ -5,6 +5,7 @@ import BandaOferta from "@/components/BandaOferta";
 import { ghiduri } from "@/data/ghiduri";
 import { imagineDupaNumar } from "@/lib/proiecte";
 import { og } from "@/lib/metadata";
+import { sizesAcoperire } from "@/lib/sizes";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -48,7 +49,12 @@ export default function Ghiduri() {
                         src={img.src}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                        // Două coloane de cel mult 624px, sub 768px una; casetă la 4:3.
+                        sizes={sizesAcoperire(img, [
+                          ["(min-width: 1360px)", 624, 4 / 3],
+                          ["(min-width: 768px)", "50vw", 4 / 3],
+                          ["", "100vw", 4 / 3],
+                        ])}
                         className={styles.img}
                       />
                     </div>
